@@ -1,2 +1,12 @@
-<h1>New Article</h1>
-<%= render "form", article: @article %>
+<div class="main-article-container">
+  <section style="text-align: center;">
+    <h2>Create New Article</h2>
+    <p>Share your thoughts and ideas with our readers.</p>
+  </section>
+
+  <%= render "form", article: @article %>
+
+  <div style="text-align: center; margin-top: 1.5rem;">
+    <%= link_to "Back to Articles", articles_path, class: "btn", style: "background-color: #6b7280;" %>
+  </div>
+</div>

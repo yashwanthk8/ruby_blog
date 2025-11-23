@@ -1,3 +1,12 @@
-<h1>Edit Article</h1>
+<div class="main-article-container">
+  <section style="text-align: center;">
+    <h2>Edit Article</h2>
+    <p>Update and refine your article content.</p>
+  </section>
 
-<%= render "form", article: @article %>
+  <%= render "form", article: @article %>
+
+  <div style="text-align: center; margin-top: 1.5rem;">
+    <%= link_to "Back to Article", article_path(@article), class: "btn", style: "background-color: #6b7280;" %>
+  </div>
+</div>

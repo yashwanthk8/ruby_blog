@@ -1,11 +1,31 @@
-<h1> The below are the articles </h1>
-<ul>
-<% @articles.each do |article|%>
-    <li>
-    <a href="/articles/<%= article.id %>">
-    <%= article.title %>
-    </a>
-    </li>
-<% end %>
-</ul>
-<%= link_to "New Article", new_article_path %>
+<div class="main-article-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <h1>Welcome to Our Blog</h1>
+    <p>Explore our collection of thoughtfully crafted articles and insights.</p>
+  </section>
+
+  <!-- Articles Section -->
+  <section>
+    <h2>Blog Articles</h2>
+    <p>Discover all the latest articles from our writers.</p>
+
+    <% if @articles.any? %>
+      <div class="article-list">
+        <ul>
+          <% @articles.each do |article| %>
+            <li>
+              <%= link_to article.title, article_path(article) %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% else %>
+      <p style="color: #9ca3af; font-style: italic;">No articles yet. Be the first to create one!</p>
+    <% end %>
+
+    <div style="margin-top: 2rem; text-align: center;">
+      <%= link_to "Create New Article", new_article_path, class: "btn" %>
+    </div>
+  </section>
+</div>

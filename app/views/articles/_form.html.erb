@@ -1,21 +1,21 @@
-<%= form_with model: article do |form| %>
-  <div>
-    <%= form.label :title %><br>
-    <%= form.text_field :title %>
+<%= form_with model: article, class: "article-form" do |form| %>
+  <div class="field">
+    <%= form.label :title, "Article Title" %>
+    <%= form.text_field :title, placeholder: "Enter article title..." %>
     <% article.errors.full_messages_for(:title).each do |message| %>
-      <div><%= message %></div>
+      <div class="error-message"><%= message %></div>
     <% end %>
   </div>
 
-  <div>
-    <%= form.label :body %><br>
-    <%= form.text_area :body %><br>
+  <div class="field">
+    <%= form.label :body, "Article Content" %>
+    <%= form.text_area :body, rows: 12, placeholder: "Write your article content here..." %>
     <% article.errors.full_messages_for(:body).each do |message| %>
-      <div><%= message %></div>
+      <div class="error-message"><%= message %></div>
     <% end %>
   </div>
 
-  <div>
-    <%= form.submit %>
+  <div class="actions">
+    <%= form.submit "Save Article", class: "btn" %>
   </div>
 <% end %>
